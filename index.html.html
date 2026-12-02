@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eshika Haque | Student Portfolio - RCPSC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #fce4ec 50%, #f3e5f5 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --primary: #d81b60;
+      --primary-light: #f8bbd0;
+      --accent: #8e24aa;
+      --text-main: #3e2723;
+      --text-muted: #6d4c41;
+      --house-color: #0a192f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      background: #ffffff;
+      border: 2px solid var(--primary-light);
+      color: var(--primary);
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.08);
+    }
+
+    .btn:hover, .btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .portfolio-card {
+      width: 100%;
+      max-width: 860px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(216, 27, 96, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .banner {
+      height: 165px;
+      background: linear-gradient(120deg, #ff80ab, #ea80fc, #b388ff);
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 1.2rem 1.8rem;
+    }
+
+    .college-badge {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      letter-spacing: 0.3px;
+    }
+
+    .banner-sparkles {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 1.15rem;
+      letter-spacing: 6px;
+    }
+
+    .profile-section {
+      padding: 0 2.2rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: -82px;
+      position: relative;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 162px;
+      height: 162px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #ff4081, #ab47bc);
+      box-shadow: 0 10px 25px rgba(216, 27, 96, 0.25);
+      margin-bottom: 1rem;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      background: #fff5f8;
+      border: 4px solid #ffffff;
+    }
+
+    .photo-upload-label {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+
+    .photo-upload-label:hover {
+      transform: scale(1.06);
+    }
+
+    #photoInput {
+      display: none;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .institution-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+      max-width: 580px;
+      margin-bottom: 1.6rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 1rem;
+      width: 100%;
+      margin-bottom: 1.75rem;
+    }
+
+    .info-box {
+      background: #fff8fa;
+      border: 1.5px solid #f8bbd0;
+      border-radius: 18px;
+      padding: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .info-value {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .house-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--house-color);
+      color: #fff;
+      padding: 2px 14px;
+      border-radius: 999px;
+      font-size: 1rem;
+    }
+
+    .details-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 680px) {
+      .details-columns {
+        grid-template-columns: 1fr;
+      }
+      .banner {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .profile-section {
+        padding: 0 1.25rem 2rem;
+      }
+    }
+
+    .card-section {
+      background: #ffffff;
+      border: 1.5px solid #fce4ec;
+      border-radius: 20px;
+      padding: 1.3rem 1.45rem;
+      width: 100%;
+      text-align: left;
+    }
+
+    .card-section h3 {
+      color: var(--primary);
+      font-size: 1.08rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 1.5px dashed #f8bbd0;
+      padding-bottom: 0.45rem;
+    }
+
+    .card-section p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .edu-item {
+      margin-bottom: 0.9rem;
+      padding-left: 0.85rem;
+      border-left: 3px solid #f48fb1;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    .edu-school {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .edu-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .gpa-badge {
+      display: inline-block;
+      background: #fce4ec;
+      color: var(--primary);
+      font-weight: 700;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-left: 4px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      background: #fce4ec;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid #f8bbd0;
+      transition: transform 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+    }
+
+    .activity-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .activity-item {
+      background: #fff8fa;
+      border: 1.5px solid #f8bbd0;
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .activity-icon {
+      font-size: 1.15rem;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .activity-content strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .activity-content span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      margin-top: 1.4rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed #ec407a;
+      border-radius: 6px;
+      padding: 2px 6px;
+      background: #fff0f5;
+    }
+
+    @media print {
+      .toolbar, .photo-upload-label {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .portfolio-card {
+        box-shadow: none;
+        border: 1px solid #f8bbd0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Controls -->
+  <div class="toolbar">
+    <button class="btn" id="editToggleBtn" onclick="toggleEditMode()">✎ Edit Details</button>
+    <button class="btn" onclick="window.print()">🖨 Save / Print PDF</button>
+  </div>
+
+  <!-- Main Portfolio Card -->
+  <div class="portfolio-card">
+    <div class="banner">
+      <span class="college-badge editable">🎓 Rajshahi Cantonment Public School and College</span>
+      <span class="banner-sparkles">✦ ✿ ✦</span>
+    </div>
+
+    <div class="profile-section">
+      <!-- Circular Profile Photo with Upload Button & Clean Default SVG Avatar -->
+      <div class="avatar-wrapper">
+        <img
+          id="profilePhoto"
+          src="eshika.jpg"
+          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Cdefs%3E%3ClinearGradient id=%27bg%27 x1=%270%25%27 y1=%270%25%27 x2=%27100%25%27 y2=%27100%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23fce4ec%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%23f3e5f5%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27200%27 height=%27200%27 fill=%27url(%23bg)%27/%3E%3Ccircle cx=%27100%27 cy=%2776%27 r=%2736%27 fill=%27%23f48fb1%27/%3E%3Cpath d=%27M38 182 C38 134, 162 134, 162 182%27 fill=%27%23f48fb1%27/%3E%3C/svg%3E';"
+          alt="Eshika Haque Photo"
+        />
+        <label for="photoInput" class="photo-upload-label">📷 Change</label>
+        <input type="file" id="photoInput" accept="image/*" onchange="loadPhoto(event)" />
+      </div>
+
+      <!-- Student Name & Subtitle -->
+      <h1 class="editable">Eshika Haque</h1>
+      <div class="institution-title editable">Rajshahi Cantonment Public School and College</div>
+      <p class="tagline editable">HSC Batch 2028 • Class XI (Section: Kadam) • Dharla House ✨</p>
+
+      <!-- 4-Card Info Grid -->
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">Class</div>
+          <div class="info-value editable">XI</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Section</div>
+          <div class="info-value editable">Kadam</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Roll Number</div>
+          <div class="info-value editable">123</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">House</div>
+          <div class="info-value"><span class="house-pill editable">Dharla</span></div>
+        </div>
+      </div>
+
+      <!-- Two-Column Section: Academic Journey & About Me -->
+      <div class="details-columns">
+        <div class="card-section">
+          <h3>🎓 Academic Journey</h3>
+          <div class="edu-item">
+            <div class="edu-title editable">Higher Secondary Certificate (HSC) — Batch 2028</div>
+            <div class="edu-school editable">Rajshahi Cantonment Public School and College</div>
+            <div class="edu-meta editable">Class XI • Section: Kadam • Roll: 123</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-title editable">Secondary School Certificate (SSC) — Batch 2026 <span class="gpa-badge">GPA: 5.00</span></div>
+            <div class="edu-school editable">Bishwanathpur High School and College</div>
+            <div class="edu-meta editable">Completed secondary education with GPA 5.00</div>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <h3>🌸 About Me</h3>
+          <p class="editable">
+            Hello! I am Eshika Haque, a dedicated Class XI student at Rajshahi Cantonment Public School and College. After achieving GPA 5.00 in SSC 2026 from Bishwanathpur High School and College, I am excited to pursue academic excellence and actively represent Dharla House in college programs.
+          </p>
+          <div style="margin-top: 1rem;">
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--accent); margin-bottom: 0.45rem;">🎨 Hobbies &amp; Interests</div>
+            <div class="tag-list">
+              <span class="tag editable">📚 Reading Literature &amp; Poetry</span>
+              <span class="tag editable">🖌️ Sketching &amp; Calligraphy</span>
+              <span class="tag editable">✍️ Journaling &amp; Creative Writing</span>
+              <span class="tag editable">📸 Photography &amp; Nature Walks</span>
+              <span class="tag editable">🎶 Classical &amp; Rabindra Sangeet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Co-Curricular Activities & Leadership Card -->
+      <div class="card-section">
+        <h3>🌷 Co-Curricular Activities &amp; Leadership</h3>
+        <ul class="activity-list">
+          <li class="activity-item">
+            <span class="activity-icon">🏆</span>
+            <div class="activity-content">
+              <strong class="editable">Dharla House Inter-House Cultural &amp; Debate Competitions</strong>
+              <span class="editable">Active house representative participating in parliamentary debate, recitation, and seasonal cultural contests at RCPSC.</span>
+            </div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-icon">📰</span>
+            <div class="activity-content">
+              <strong class="editable">Science &amp; Wall Magazine Club Contributor</strong>
+              <span class="editable">Writing creative articles, poems, and designing illustrated spreads for the college wall magazine and science fair.</span>
+            </div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-icon">🤝</span>
+            <div class="activity-content">
+              <strong class="editable">Volunteer — College Annual Sports &amp; Cultural Programs</strong>
+              <span class="editable">Assisting with stage decoration, guest reception, and event coordination during annual college ceremonies.</span>
+            </div>
+          </li>
+          <li class="activity-item">
+            <span class="activity-icon">🎨</span>
+            <div class="activity-content">
+              <strong class="editable">Art &amp; Poster Design for College Events</strong>
+              <span class="editable">Creating hand-lettered banners, posters, and aesthetic visual displays for national days and Dharla House showcases.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-note editable">
+        Portfolio Assignment • Eshika Haque • Rajshahi Cantonment Public School and College
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isEditing = false;
+
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      const btn = document.getElementById('editToggleBtn');
+      const editables = document.querySelectorAll('.editable');
+
+      editables.forEach(el => {
+        el.setAttribute('contenteditable', isEditing);
+      });
+
+      btn.textContent = isEditing ? '✔ Done Editing' : '✎ Edit Details';
+      btn.classList.toggle('active', isEditing);
+    }
+
+    function loadPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('profilePhoto').src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+
+</body>
+</html>
